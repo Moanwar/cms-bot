@@ -43,7 +43,7 @@ workflow_configs = {
             "step5": {
                 "TimeMemoryInfo": True,
                 "FastTimer": True,
-                "igprof": False, # crash in memory profile with a segmentatio violation right after opening input file
+                "igprof": False,  # crash in memory profile with a segmentatio violation right after opening input file
             },
         },
         "nThreads": 1,
@@ -336,8 +336,8 @@ workflow_configs = {
         },
         "nThreads": 8,
         "matrix": "standard",
-    }, 
-    # 2025 RunJetMET02025C 
+    },
+    # 2025 RunJetMET02025C
     "2025.0010001": {
         "num_events": 5000,
         "steps": {
@@ -350,7 +350,7 @@ workflow_configs = {
         "nThreads": 8,
         "matrix": "standard",
     },
-   # 2018 HI T0-like workflow
+    # 2018 HI T0-like workflow
     "140.56": {
         "num_events": 1000,
         "steps": {
@@ -413,9 +413,7 @@ do
    echo "attempt $n"
    {} && break
    n=$((n+1))
-done""".format(
-        cmd
-    )
+done""".format(cmd)
     return s
 
 
@@ -423,9 +421,7 @@ def echoBefore(cmd, msg):
     s = """
 echo "{}"
 {}
-""".format(
-        msg, cmd
-    )
+""".format(msg, cmd)
     return s
 
 
@@ -481,7 +477,8 @@ def configureProfilingSteps(cmsdriver_lines, num_events, steps_config):
 
     # First run all the steps without any special options
     new_cmdlist = [
-        steps[istep] + " --maxmem_profile &>step{istep}.log".format(istep=istep) for istep in steps_to_run
+        steps[istep] + " --maxmem_profile &>step{istep}.log".format(istep=istep)
+        for istep in steps_to_run
     ]
 
     igprof_commands = []
