@@ -298,6 +298,24 @@ workflow_configs = {
         "nThreads": 1,
         "matrix": "upgrade",
     },
+    # Phase-2 Run4D128 with PU200 in CMSSW_20_1_0_pre6
+    "38634.21": {
+        "num_events": 100,
+        "steps": {
+            "step3": {
+                "TimeMemoryInfo": True,
+                "FastTimer": True,
+                "igprof": True,
+            },
+            "step4": {
+                "TimeMemoryInfo": False,
+                "FastTimer": True,
+                "igprof": False,
+            },
+        },
+        "nThreads": 1,
+        "matrix": "upgrade",
+    },
     # 8-thread T0-like promptreco workflow
     "136.889": {
         "num_events": 5000,
