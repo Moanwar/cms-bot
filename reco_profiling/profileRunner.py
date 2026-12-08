@@ -280,7 +280,7 @@ workflow_configs = {
         "nThreads": 1,
         "matrix": "upgrade",
     },
-    # Phase-2 Run4D126 (no pileup) in CMSSW_20_1_0_pre5 and pre6
+    # Phase2 workflow used mid-2026 D127 Geometry for > 20_1 release
     "37234.21": {
         "num_events": 100,
         "steps": {
